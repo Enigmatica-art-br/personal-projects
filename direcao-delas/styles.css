@@ -465,3 +465,23 @@ figcaption strong { display: block; color: var(--ink); }
   .case-index a:hover, .case-index a:focus-visible, .case-index a:active,
   .case-index a:hover::after, .case-index a:focus-visible::after { transform: none; }
 }
+
+.back-to-top {
+  align-self: flex-start;
+  padding: 0.6rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  color: #f3c65f;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.back-to-top:hover {
+  color: var(--white);
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid #f3c65f;
+  outline-offset: 4px;
+}
