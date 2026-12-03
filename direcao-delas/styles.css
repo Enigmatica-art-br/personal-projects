@@ -87,6 +87,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   font-family: Arial, Helvetica, sans-serif;
@@ -416,15 +417,13 @@ figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="full"]),
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -462,8 +461,46 @@ figcaption strong { display: block; color: var(--ink); }
 .site-footer { flex-wrap: wrap; }
 .fan-note { max-width: 34rem; font-size: 0.78rem; }
 @media (prefers-reduced-motion: reduce) {
-  .case-index a:hover, .case-index a:focus-visible, .case-index a:active,
-  .case-index a:hover::after, .case-index a:focus-visible::after { transform: none; }
+  html:not([data-motion="full"]) .case-index a:is(:hover, :focus-visible, :active),
+  html:not([data-motion="full"]) .case-index a:is(:hover, :focus-visible)::after { transform: none; }
+}
+
+html[data-motion="reduced"],
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-motion="reduced"] .case-index a:is(:hover, :focus-visible, :active),
+html[data-motion="reduced"] .case-index a:is(:hover, :focus-visible)::after {
+  transform: none;
+}
+
+.motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--white);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.motion-control[hidden] { display: none; }
+
+.motion-control input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: #f3c65f;
+  cursor: pointer;
+}
+
+.motion-control input:focus-visible {
+  outline: 3px solid #f3c65f;
+  outline-offset: 4px;
 }
 
 .back-to-top {
